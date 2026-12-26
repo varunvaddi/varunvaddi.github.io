@@ -248,7 +248,27 @@ html[data-theme="dark"] .icon-moon { display: none; }
 .filter-btn:hover { border-color: var(--ink-soft); }
 .filter-btn[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
 
-.project { padding: 40px 0; border-top: 1px solid var(--rule); }
+.project { border-top: 1px solid var(--rule); }
+.project:last-of-type { border-bottom: 1px solid var(--rule); }
+.project details[open] { padding-bottom: 40px; }
+
+/* Title row: click to open or close the project */
+.project summary {
+    position: relative; cursor: pointer; list-style: none;
+    padding: 20px 48px 20px 0;
+}
+.project summary::-webkit-details-marker { display: none; }
+.project summary h3 { margin-bottom: 0; transition: color .15s ease; }
+.project summary:hover h3 { color: var(--accent); }
+
+/* plus sign that turns into a minus when open */
+.project summary::before, .project summary::after {
+    content: ""; position: absolute; right: 8px; top: 50%;
+    width: 16px; height: 2px; margin-top: -1px; border-radius: 2px;
+    background: var(--accent); transition: transform .2s ease;
+}
+.project summary::after { transform: rotate(90deg); }
+.project details[open] summary::after { transform: none; }
 .project[hidden] { display: none; }
 .project:first-of-type { }
 
